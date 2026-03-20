@@ -1,17 +1,32 @@
 ---
-
+// Here should be used uppercase hexadecimal literals,
+// but after run `eslint --fix` it will be converted to lowercase, which is not expected.
+const _it_should_be_uppercase = 0x11ffbb
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro</title>
+  </head>
+  <body>
+    <h1>Astro</h1>
+  </body>
+  <script>
+    /*
+    1 % bun run eslint --fix
+        (node:69567) ESLintCircularFixesWarning: Circular fixes detected while fixing /home/limx/circular-fix/src/pages/index.astro. It is likely that you have conflicting rules in your configuration.
+        (Use `node --trace-warnings ...` to show where the warning was created)
+
+        /home/limx/circular-fix/src/pages/index.astro
+          30:37  error  Replace `FFBB` with `ffbb`     format/prettier
+          29:37  error  Invalid number literal casing  unicorn/number-literal-case
+    */
+    const _it_should_be_uppercase = 0x11ffbb
+    const _it_should_be_right = 0x11FFBB
+  </script>
 </html>
